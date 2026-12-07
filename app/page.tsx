@@ -66,7 +66,6 @@ export default function Home() {
           <div className="hero-proof"><span><Check size={14}/> Clear prices</span><span><Check size={14}/> Secure payment via Flutterwave</span><span><Check size={14}/> Delivery details collected at checkout</span></div>
         </div>
         <div className="hero-photo">
-          <img src="https://images.unsplash.com/photo-151170 珀" alt="" style={{display:"none"}} />
           <div className="hero-photo-main"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1400&q=90" alt="Smartphone displayed on a clean neutral background"/></div>
           <div className="hero-caption"><span>GADGET X / 001</span><strong>Find the right upgrade.</strong></div>
         </div>
