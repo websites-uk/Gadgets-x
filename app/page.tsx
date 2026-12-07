@@ -60,7 +60,7 @@ export default function Home() {
       <section className="hero">
         <div className="hero-copy">
           <div className="eyebrow">GADGETS FOR EVERYDAY LIFE</div>
-          <h1>Good tech.<br/><span>More manageable.</span></h1>
+          <h1>Your next device.<br/><span>An easier way to own it.</span></h1>
           <p>Shop phones, tablets and everyday tech essentials. With Gadget X Easy Buy, you can start with 30% of the listed price and spread the remaining balance over five months.</p>
           <div className="hero-actions"><a className="button button-dark" href="#shop">Shop the collection <ArrowRight size={16}/></a><a className="text-link" href="#easy-buy">How Easy Buy works</a></div>
           <div className="hero-proof"><span><Check size={14}/> Clear prices</span><span><Check size={14}/> Secure payment via Flutterwave</span><span><Check size={14}/> Delivery details collected at checkout</span></div>
