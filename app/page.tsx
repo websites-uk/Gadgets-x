@@ -5,7 +5,7 @@ import { ArrowRight, Check, ChevronDown, Headphones, Mail, Menu, MessageCircle, 
 
 type Product = { name: string; price: number; category: string; note: string; image: string; imageAlt: string };
 const products: Product[] = [
-  { name: "iPhone XR · 64GB", price: 250000, category: "Apple · iPhone", note: "A practical everyday iPhone", image: "https://images.openai.com/static-rsc-4/tOSTGggQYbnHabBWCV4mc6MaI7FrVKH02vFaoYlhguWw0fzQ9Sr3JmxiL-F1pz_3aY4J4dk6aTmRqpZ6C06qmu6y2G9b8kUZNDKTWvmOurXz_kNfUYc7f3nbGFW9IwwEr0xMl0623QcJ8ZrBsZfMdDVX3f44dNXBIdrzPp3iiXg?purpose=inline", imageAlt: "Smartphone product photograph" },
+  { name: "iPhone XR · 64GB", price: 250000, category: "Apple · iPhone", note: "A practical everyday iPhone", image: "/products/iphone-xr-photo.webp", imageAlt: "Smartphone product photograph" },
   { name: "iPhone 11 Pro Max · 64GB", price: 380000, category: "Apple · iPhone", note: "Large display and capable cameras", image: "https://images.unsplash.com/photo-1571380401583-72ca84994796?auto=format&fit=crop&w=900&q=85", imageAlt: "Premium smartphone product photograph" },
   { name: "iPhone 12 Pro Max · 256GB", price: 580000, category: "Apple · iPhone", note: "A spacious Pro model", image: "https://images.openai.com/static-rsc-4/k_zFUzOz-bhFQIkv5r9hvypw2HtiY08YCPjk8zrnowQ32p3IXkYfWmQefxhARSiTbZdD1759ZdhQG6Wvq0xuO3-aHz23anEsBsFiPzx1TOD3llkth_CNc7aMN5gxr8IhZ5mBhnmStuoyBcNIRglXmPLXOlLNLdvYN5mJs1HnItk?purpose=inline", imageAlt: "Smartphone shown from the rear" },
   { name: "iPhone 13 Pro Max · 128GB", price: 500000, category: "Apple · iPhone", note: "A balanced everyday upgrade", image: "/products/iphone-13-pro-max.svg", imageAlt: "Smartphone product image" },
