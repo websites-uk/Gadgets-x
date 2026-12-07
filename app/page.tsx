@@ -5,17 +5,17 @@ import { ArrowRight, Check, ChevronDown, Headphones, Mail, Menu, MessageCircle, 
 
 type Product = { name: string; price: number; category: string; note: string; image: string; imageAlt: string };
 const products: Product[] = [
-  { name: "iPhone XR · 64GB", price: 250000, category: "Apple · iPhone", note: "A practical everyday iPhone", image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=900&q=85", imageAlt: "Smartphone product photograph" },
+  { name: "iPhone XR · 64GB", price: 250000, category: "Apple · iPhone", note: "A practical everyday iPhone", image: "/products/iphone-xr.svg", imageAlt: "Smartphone product photograph" },
   { name: "iPhone 11 Pro Max · 64GB", price: 380000, category: "Apple · iPhone", note: "Large display and capable cameras", image: "https://images.unsplash.com/photo-1571380401583-72ca84994796?auto=format&fit=crop&w=900&q=85", imageAlt: "Premium smartphone product photograph" },
-  { name: "iPhone 12 Pro Max · 256GB", price: 580000, category: "Apple · iPhone", note: "A spacious Pro model", image: "https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=900&q=85", imageAlt: "Smartphone shown from the rear" },
-  { name: "iPhone 13 Pro Max · 128GB", price: 500000, category: "Apple · iPhone", note: "A balanced everyday upgrade", image: "https://images.unsplash.com/photo-1632633173522-6b1f2e8b0b3b?auto=format&fit=crop&w=900&q=85", imageAlt: "Smartphone product image" },
-  { name: "iPhone 14 Pro Max · 256GB", price: 900000, category: "Apple · iPhone", note: "Premium large-screen option", image: "https://images.unsplash.com/photo-1663499482523-1c0c1b5f7c7a?auto=format&fit=crop&w=900&q=85", imageAlt: "Modern smartphone product image" },
+  { name: "iPhone 12 Pro Max · 256GB", price: 580000, category: "Apple · iPhone", note: "A spacious Pro model", image: "/products/iphone-12-pro-max.svg", imageAlt: "Smartphone shown from the rear" },
+  { name: "iPhone 13 Pro Max · 128GB", price: 500000, category: "Apple · iPhone", note: "A balanced everyday upgrade", image: "/products/iphone-13-pro-max.svg", imageAlt: "Smartphone product image" },
+  { name: "iPhone 14 Pro Max · 256GB", price: 900000, category: "Apple · iPhone", note: "Premium large-screen option", image: "/products/iphone-14-pro-max.svg", imageAlt: "Modern smartphone product image" },
   { name: "iPad Mini · 12th Gen", price: 200000, category: "Apple · Tablet", note: "Compact screen for work and play", image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=900&q=85", imageAlt: "Tablet product photograph" },
   { name: "Earpods Pro", price: 70000, category: "Audio", note: "Audio for everyday listening", image: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=85", imageAlt: "Wireless earbuds product photograph" },
-  { name: "Oraimo Power Bank · 40,000mAh", price: 42000, category: "Power", note: "Extra power when you are out", image: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=900&q=85", imageAlt: "Portable power bank product photograph" },
-  { name: "Tripod + Ring Light", price: 28500, category: "Creator gear", note: "A simple creator setup", image: "https://images.unsplash.com/photo-1616410011236-7a42121dd981?auto=format&fit=crop&w=900&q=85", imageAlt: "Photography lighting equipment" },
+  { name: "Oraimo Power Bank · 40,000mAh", price: 42000, category: "Power", note: "Extra power when you are out", image: "/products/oraimo-powerbank-40000.svg", imageAlt: "Portable power bank product photograph" },
+  { name: "Tripod + Ring Light", price: 28500, category: "Creator gear", note: "A simple creator setup", image: "/products/tripod-ring-light.svg", imageAlt: "Photography lighting equipment" },
   { name: "Apple Smart Watch", price: 200000, category: "Wearables", note: "Useful features on your wrist", image: "https://images.unsplash.com/photo-1544117519-31a4b719223d?auto=format&fit=crop&w=900&q=85", imageAlt: "Smart watch product photograph" },
-  { name: "Samsung S22 Ultra", price: 700000, category: "Samsung · Galaxy", note: "A large-screen Android flagship", image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=900&q=85", imageAlt: "Android smartphone product photograph" },
+  { name: "Samsung S22 Ultra", price: 700000, category: "Samsung · Galaxy", note: "A large-screen Android flagship", image: "/products/samsung-s22-ultra.svg", imageAlt: "Android smartphone product photograph" },
 ];
 const money = (n: number) => "₦" + n.toLocaleString("en-NG");
 const deposit = (price: number) => Math.round(price * 0.3);
@@ -66,7 +66,7 @@ export default function Home() {
           <div className="hero-proof"><span><Check size={14}/> Clear prices</span><span><Check size={14}/> Secure payment via Flutterwave</span><span><Check size={14}/> Delivery details collected at checkout</span></div>
         </div>
         <div className="hero-photo">
-          <div className="hero-photo-main"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1400&q=90" alt="Smartphone displayed on a clean neutral background"/></div>
+          <div className="hero-photo-main"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1400&q=90" alt="Smartphone displayed on a clean neutral background"/></div>
           <div className="hero-caption"><span>GADGET X / 001</span><strong>Find the right upgrade.</strong></div>
         </div>
       </section>
