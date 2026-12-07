@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Gadget X — Premium Tech, Made Easier",
-  description: "Shop premium smartphones and accessories with a flexible 30% initial payment plan from Gadget X.",
+  description: "Shop phones, tablets and accessories at Gadget X. Explore the Easy Buy plan with 30% upfront and the balance over five months.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
