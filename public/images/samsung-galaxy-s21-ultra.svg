@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" role="img" aria-labelledby="title desc">
+<title id="title">Samsung Galaxy S21 Ultra</title>
+<desc id="desc">Stylised rear view of a black Samsung Galaxy S21 Ultra smartphone with its distinctive multi-camera array.</desc>
+<defs>
+  <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#34383e"/><stop offset=".42" stop-color="#111419"/><stop offset="1" stop-color="#050608"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#777d84"/><stop offset=".28" stop-color="#292e34"/><stop offset=".72" stop-color="#080a0d"/><stop offset="1" stop-color="#555b62"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#525b66"/><stop offset=".45" stop-color="#151a20"/><stop offset="1" stop-color="#05070a"/></linearGradient>
+  <radialGradient id="lens"><stop stop-color="#52677d"/><stop offset=".24" stop-color="#101b29"/><stop offset=".62" stop-color="#030507"/><stop offset="1" stop-color="#68717a"/></radialGradient>
+  <filter id="shadow" x="-30%" y="-20%" width="160%" height="150%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<ellipse cx="326" cy="720" rx="190" ry="27" fill="#000" opacity=".22" filter="url(#shadow)"/>
+<g transform="rotate(-8 320 400)">
+  <rect x="119" y="55" width="402" height="690" rx="55" fill="#000" opacity=".35" filter="url(#shadow)"/>
+  <rect x="112" y="42" width="416" height="704" rx="55" fill="url(#edge)" stroke="#858b91" stroke-opacity=".5" stroke-width="2"/>
+  <rect x="121" y="51" width="398" height="686" rx="48" fill="url(#body)" stroke="#a5aab0" stroke-opacity=".13"/>
+  <path d="M122 98 Q122 52 168 52 H245 Q180 90 139 193 V100 Q139 73 162 61" fill="#747b83" opacity=".12"/>
+  <path d="M122 52 H276 Q220 83 174 160 Q149 199 122 245Z" fill="#69727c" opacity=".16"/>
+  <path d="M123 54 H250 Q181 93 123 211Z" fill="#a8afb7" opacity=".08"/>
+  <rect x="121" y="52" width="168" height="312" rx="35" fill="url(#glass)" opacity=".97"/>
+  <path d="M121 88 Q121 52 157 52 H267 Q195 91 121 214Z" fill="#89939d" opacity=".16"/>
+  <g stroke="#89939e" stroke-opacity=".42" stroke-width="3">
+    <circle cx="168" cy="112" r="29" fill="#090d12"/><circle cx="168" cy="112" r="21" fill="url(#lens)"/>
+    <circle cx="168" cy="190" r="29" fill="#090d12"/><circle cx="168" cy="190" r="21" fill="url(#lens)"/>
+    <circle cx="168" cy="268" r="29" fill="#090d12"/><circle cx="168" cy="268" r="21" fill="url(#lens)"/>
+    <circle cx="245" cy="112" r="23" fill="#090d12"/><circle cx="245" cy="112" r="16" fill="url(#lens)"/>
+  </g>
+  <circle cx="245" cy="190" r="10" fill="#d7d9d5" stroke="#747b80" stroke-width="3"/>
+  <circle cx="245" cy="240" r="7" fill="#111820" stroke="#7a838d" stroke-width="2"/>
+  <path d="M154 97 Q163 88 174 96" fill="none" stroke="#dce7f0" stroke-opacity=".32" stroke-width="3"/>
+  <text x="320" y="403" text-anchor="middle" fill="#aeb4bb" opacity=".72" font-family="Arial,sans-serif" font-size="23" letter-spacing="3">SAMSUNG</text>
+  <path d="M126 713 Q320 741 514 713" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="2"/>
+  <rect x="526" y="202" width="4" height="78" rx="2" fill="#8c9299" opacity=".55"/>
+  <rect x="526" y="294" width="4" height="42" rx="2" fill="#8c9299" opacity=".55"/>
+</g>
+</svg>
