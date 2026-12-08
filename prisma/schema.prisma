@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Order {
+  id             String   @id @default(cuid())
+  orderRef       String   @unique
+  customerName   String
+  email          String
+  phone          String
+  address        String
+  city           String
+  state          String
+  notes          String?
+  items          Json
+  totalAmount    Int
+  depositAmount  Int
+  balanceAmount  Int
+  orderStatus    String   @default("pending")
+  paymentStatus  String   @default("awaiting_deposit")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([createdAt])
+  @@index([orderStatus])
+}
