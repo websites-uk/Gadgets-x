@@ -5,8 +5,8 @@ import { ArrowRight, Check, ChevronDown, Headphones, Mail, Menu, MessageCircle, 
 
 type Product = { name: string; price: number; category: string; note: string; image: string; imageAlt: string };
 const products: Product[] = [
-  { name: "iPhone XR · 64GB", price: 250000, category: "Apple · iPhone", note: "A practical everyday iPhone", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/IPhone_XR.jpg/640px-IPhone_XR.jpg", imageAlt: "Smartphone product photograph" },
-  { name: "iPhone 11 Pro Max · 64GB", price: 380000, category: "Apple · iPhone", note: "Large display and capable cameras", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Iphone_11_pro_max.jpg/640px-Iphone_11_pro_max.jpg", imageAlt: "Premium smartphone product photograph" },
+  { name: "iPhone XR · 64GB", price: 250000, category: "Apple · iPhone", note: "A practical everyday iPhone", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/IPhone_XR.jpg/640px-IPhone_XR.jpg", imageAlt: "Smartphone product photograph" },
+  { name: "iPhone 11 Pro Max · 64GB", price: 380000, category: "Apple · iPhone", note: "Large display and capable cameras", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Iphone_11_pro_max.jpg/960px-Iphone_11_pro_max.jpg", imageAlt: "Premium smartphone product photograph" },
   { name: "iPhone 12 Pro Max · 256GB", price: 580000, category: "Apple · iPhone", note: "A spacious Pro model", image: "https://images-na.ssl-images-amazon.com/images/I/71MHTD3uL4L.jpg", imageAlt: "Smartphone shown from the rear" },
   { name: "iPhone 13 Pro Max · 128GB", price: 500000, category: "Apple · iPhone", note: "A balanced everyday upgrade", image: "https://www.techspecs.info/uploads/Apple_i_Phone_13_Pro_Max_1_38b70c77fa.jpg", imageAlt: "iPhone 13 Pro Max product photograph" },
   { name: "iPhone 14 Pro Max · 256GB", price: 900000, category: "Apple · iPhone", note: "Premium large-screen option", image: "https://api.technodom.kz/f3/api/v1/images/800/800/265326_3v.jpg", imageAlt: "iPhone 14 Pro Max product photograph" },
