@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowRight, Check, ChevronDown, Headphones, Mail, Menu, MessageCircle, Minus, Plus, ShoppingCart, Smartphone, Tablet, Watch, X, Zap } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Mail, Menu, MessageCircle, Minus, Plus, ShoppingCart, Smartphone, Tablet, Watch, X } from "lucide-react";
 
 type Product = { name: string; price: number; category: string; note: string; image: string; imageAlt: string };
 const products: Product[] = [
@@ -11,9 +11,6 @@ const products: Product[] = [
   { name: "iPhone 13 Pro Max · 128GB", price: 500000, category: "Apple · iPhone", note: "A balanced everyday upgrade", image: "https://www.techspecs.info/uploads/Apple_i_Phone_13_Pro_Max_1_38b70c77fa.jpg", imageAlt: "iPhone 13 Pro Max product photograph" },
   { name: "iPhone 14 Pro Max · 256GB", price: 900000, category: "Apple · iPhone", note: "Premium large-screen option", image: "https://api.technodom.kz/f3/api/v1/images/800/800/265326_3v.jpg", imageAlt: "iPhone 14 Pro Max product photograph" },
   { name: "iPad Mini", price: 200000, category: "Apple · Tablet", note: "Compact screen for work and play", image: "https://www.second-hand.jp/cdn/shop/files/ipad_mini_6th_purple.jpg?v=1689734499", imageAlt: "Tablet product photograph" },
-  { name: "Earpods Pro", price: 70000, category: "Audio", note: "Audio for everyday listening", image: "https://site.glotelho.cm/media/catalog/product/cache/a58e2aabece67ef1697e83a3a038bdf7/d/s/dsgdstj_2nd.jpg", imageAlt: "Wireless earbuds product photograph" },
-  { name: "Oraimo Power Bank · 40,000mAh", price: 42000, category: "Power", note: "Extra power when you are out", image: "https://cdn-img.oraimo.com/tinymce/images/bde793fdb4f8eaa50c92b085c9817ccd6791dd00f0f1d.jpg", imageAlt: "Portable power bank product photograph" },
-  { name: "Tripod + Ring Light", price: 28500, category: "Creator gear", note: "A simple creator setup", image: "https://www.chicagomusicexchange.com/cdn/shop/products/gator-accessories-stands-gator-frameworks-10-led-ring-light-stand-w-phone-holder-tripod-base-gfw-ringlighttripd-28173120602247.jpg?v=1649621288&width=1946", imageAlt: "Photography lighting equipment" },
   { name: "Apple Smart Watch", price: 200000, category: "Wearables", note: "Useful features on your wrist", image: "https://i5.walmartimages.com/seo/Restored-Apple-Watch-Series-4-GPS-LTE-w-44MM-Silver-Aluminum-Case-White-Sport-Band-Refurbished_e3162746-b965-4bc3-9e6d-d40c26a8264c.61d7c6be287a37a154aa2453f2e6d8d7.jpeg?odnBg=FFFFFF&odnHeight=576&odnWidth=576", imageAlt: "Smart watch product photograph" },
   { name: "Samsung S22 Ultra", price: 700000, category: "Samsung · Galaxy", note: "A large-screen Android flagship", image: "https://media.ldlc.com/r1600/ld/products/00/05/92/87/LD0005928712_1_0005928723_0005928748.jpg", imageAlt: "Samsung Galaxy S22 Ultra black product photograph" },
 ];
@@ -23,9 +20,7 @@ const remaining = (price: number) => price - deposit(price);
 
 function CategoryIcon({ category }: { category: string }) {
   if (category.includes("Tablet")) return <Tablet size={15} />;
-  if (category.includes("Audio")) return <Headphones size={15} />;
   if (category.includes("Wearables")) return <Watch size={15} />;
-  if (category.includes("Power")) return <Zap size={15} />;
   return <Smartphone size={15} />;
 }
 
@@ -77,7 +72,7 @@ export default function Home() {
 
       <section className="shop-section section-wrap" id="shop">
         <div className="section-top"><div><div className="eyebrow">THE COLLECTION</div><h2>Shop gadgets</h2><p>Choose your device. Every product shows its full price and 30% starting payment.</p></div><div className="catalog-count">01 — {String(products.length).padStart(2,"0")} PRODUCTS</div></div>
-        <div className="filters">{["All products","Apple","Samsung","Audio","Power","Wearables","Creator gear"].map(item => <button key={item} className={filter === item ? "filter active" : "filter"} onClick={() => setFilter(item)}>{item}</button>)}</div>
+        <div className="filters">{["All products","Apple","Samsung","Wearables"].map(item => <button key={item} className={filter === item ? "filter active" : "filter"} onClick={() => setFilter(item)}>{item}</button>)}</div>
         <div className="product-grid">{visibleProducts.map(product => { const index = products.indexOf(product); return <article className="product-card" key={product.name}>
           <div className="product-image"><img src={product.image} alt={product.imageAlt} loading="lazy"/><span className="image-label">{product.category}</span></div>
           <div className="product-details"><div className="product-meta"><span>{product.category}</span><CategoryIcon category={product.category}/></div><h3>{product.name}</h3><p>{product.note}</p>
