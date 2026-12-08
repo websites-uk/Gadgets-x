@@ -1,20 +1,26 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const siteUrl = "https://gadget-x-store-website-page1.vercel.app";
+const siteUrl = "https://gadget-x-store.vercel.app";
+const seoTitle = "Gadget X Nigeria | Buy iPhones, Samsung Phones & Tablets";
+const seoDescription =
+  "Shop iPhones, Samsung smartphones, tablets and tech accessories in Nigeria at Gadget X Easy Buy. Choose the 30% upfront payment option and spread the remaining balance over five months, subject to the store's terms.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: "Gadget X Easy Buy | Phones, Tablets & Tech Accessories",
-    template: "%s | Gadget X Easy Buy",
-  },
-  description: "Shop smartphones, tablets and everyday tech at Gadget X. Easy Buy lets eligible customers start with 30% upfront and spread the remaining balance over five months.",
+  title: { default: seoTitle, template: "%s | Gadget X Nigeria" },
+  description: seoDescription,
   applicationName: "Gadget X Easy Buy",
   keywords: [
-    "Gadget X", "Gadget X Easy Buy", "gadgets in Nigeria", "smartphones Nigeria",
-    "iPhone Nigeria", "Samsung phones Nigeria", "phone accessories", "buy gadgets",
-    "30 percent upfront gadget payment", "flexible gadget payment plan",
+    "Gadget X Nigeria",
+    "Gadget X Easy Buy",
+    "buy phones in Nigeria",
+    "iPhone Nigeria",
+    "Samsung phones Nigeria",
+    "buy tablets Nigeria",
+    "tech accessories Nigeria",
+    "30% upfront gadget payment",
+    "flexible gadget payment plan Nigeria",
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -22,18 +28,32 @@ export const metadata: Metadata = {
     locale: "en_NG",
     url: siteUrl,
     siteName: "Gadget X Easy Buy",
-    title: "Gadget X Easy Buy | Good tech. More manageable.",
-    description: "Explore smartphones, tablets and everyday tech essentials. Start with 30% upfront and spread the remaining balance over five months, subject to the agreed plan.",
-    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "Gadget X Easy Buy — Good tech. More manageable." }],
+    title: seoTitle,
+    description: seoDescription,
+    images: [{
+      url: "/og-image.svg",
+      width: 1200,
+      height: 630,
+      type: "image/svg+xml",
+      alt: "Gadget X Easy Buy brand logo",
+    }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gadget X Easy Buy | Good tech. More manageable.",
-    description: "Shop phones, tablets and tech essentials with Gadget X Easy Buy.",
+    title: seoTitle,
+    description: seoDescription,
     images: ["/og-image.svg"],
   },
-  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }] },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: ["/icon.svg"],
+    apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
 };
 
 const storeSchema = {
@@ -41,8 +61,10 @@ const storeSchema = {
   "@type": "OnlineStore",
   name: "Gadget X",
   alternateName: "Gadget X Easy Buy",
-  description: "An online gadget store offering smartphones, tablets and accessories, with an optional 30% upfront payment plan and remaining balance over five months.",
+  description: seoDescription,
   url: siteUrl,
+  logo: `${siteUrl}/icon.svg`,
+  image: `${siteUrl}/og-image.svg`,
   email: "gadgetxeasybuy@gmail.com",
   telephone: "+2347043204941",
   areaServed: { "@type": "Country", name: "Nigeria" },
