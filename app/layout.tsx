@@ -2,18 +2,18 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 const siteUrl = "https://gadget-x-store.vercel.app";
-const seoTitle = "Gadget X Nigeria | Buy iPhones, Samsung Phones & Tablets";
+const seoTitle = "Gadget-X Easy Buy | Nigeria";
 const seoDescription =
   "Shop iPhones, Samsung smartphones, tablets and tech accessories in Nigeria at Gadget X Easy Buy. Choose the 30% upfront payment option and spread the remaining balance over five months, subject to the store's terms.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: seoTitle, template: "%s | Gadget X Nigeria" },
+  title: { default: seoTitle, template: "%s | Gadget-X Easy Buy" },
   description: seoDescription,
-  applicationName: "Gadget X Easy Buy",
+  applicationName: "Gadget-X Easy Buy",
   keywords: [
+    "Gadget-X Easy Buy",
     "Gadget X Nigeria",
-    "Gadget X Easy Buy",
     "buy phones in Nigeria",
     "iPhone Nigeria",
     "Samsung phones Nigeria",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_NG",
     url: siteUrl,
-    siteName: "Gadget X Easy Buy",
+    siteName: "Gadget-X Easy Buy",
     title: seoTitle,
     description: seoDescription,
     images: [{
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
       width: 1200,
       height: 630,
       type: "image/svg+xml",
-      alt: "Gadget X Easy Buy brand logo",
+      alt: "Gadget-X Easy Buy brand logo",
     }],
   },
   twitter: {
@@ -59,8 +59,8 @@ export const metadata: Metadata = {
 const storeSchema = {
   "@context": "https://schema.org",
   "@type": "OnlineStore",
-  name: "Gadget X",
-  alternateName: "Gadget X Easy Buy",
+  name: "Gadget-X Easy Buy",
+  alternateName: "Gadget X",
   description: seoDescription,
   url: siteUrl,
   logo: `${siteUrl}/icon.svg`,
