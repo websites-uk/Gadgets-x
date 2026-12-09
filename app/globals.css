@@ -69,3 +69,20 @@
 .payment-fields input:focus{border-color:#2858a5;box-shadow:0 0 0 3px #2858a51a}
 .payment-caption{display:block;text-align:center;font-size:9px;line-height:1.6;color:#7c838c}
 @media(prefers-reduced-motion:reduce){.checkout-action,.checkout-action::before{transition:none}.checkout-action:hover{transform:none}}
+
+
+/* Verified deposit confirmation */
+.payment-confirmation{background:#f3f7fc;border-bottom:1px solid #dce5f1;padding:30px 22px}
+.payment-confirmation-inner{width:min(100%,1120px);margin:0 auto;display:grid;grid-template-columns:46px 1fr;gap:17px;align-items:start}
+.payment-confirmation-icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e0eddf;color:#24743a}
+.payment-confirmation .eyebrow{color:#2858a5}
+.payment-confirmation h2{font:800 clamp(21px,3vw,30px) 'Manrope';margin:5px 0 9px;color:#17191d}
+.payment-confirmation p{max-width:760px;font-size:13px;line-height:1.75;color:#59616c;margin:0 0 8px}
+.confirmation-reference{font-size:11px!important}
+.confirmation-reference strong{color:#17191d;letter-spacing:.04em}
+.confirmation-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.confirmation-actions a{display:inline-flex;align-items:center;gap:9px;padding:11px 14px;background:#172b49;color:#fff;text-decoration:none;font:700 10px 'Manrope';letter-spacing:.2px;transition:transform .2s,background .2s}
+.confirmation-actions a:hover{background:#2858a5;transform:translateY(-2px)}
+.confirmation-actions a+ a{background:#fff;color:#172b49;border:1px solid #d7deea}
+.confirmation-actions a+ a:hover{background:#edf3fb}
+@media(max-width:560px){.payment-confirmation{padding:23px 17px}.payment-confirmation-inner{grid-template-columns:34px 1fr;gap:12px}.payment-confirmation-icon{width:34px;height:34px}.confirmation-actions{flex-direction:column}.confirmation-actions a{justify-content:center}}
