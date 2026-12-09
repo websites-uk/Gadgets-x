@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { ArrowRight, Check, ChevronDown, Mail, Menu, Minus, Plus, ShoppingCart, Smartphone, Tablet, Watch, X } from "lucide-react";
 
 type Product = { name: string; price: number; category: string; note: string; image: string; imageAlt: string };
@@ -28,13 +28,6 @@ function CategoryIcon({ category }: { category: string }) {
 export default function Home() {
   const [cart, setCart] = useState<number[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
-  const [checkoutOpen, setCheckoutOpen] = useState(false);
-  const [submittingOrder, setSubmittingOrder] = useState(false);
-  const [orderError, setOrderError] = useState("");
-  const [reviewOrderData, setReviewOrderData] = useState<any>(null);
-  const [orderSuccess, setOrderSuccess] = useState<{orderRef:string;totalAmount:number;depositAmount:number;balanceAmount:number}|null>(null);
-  const [customer, setCustomer] = useState({ name: "", email: "", phone: "", address: "" });
-  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [filter, setFilter] = useState("All products");
   const total = useMemo(() => cart.reduce((sum, index) => sum + products[index].price, 0), [cart]);
@@ -42,30 +35,6 @@ export default function Home() {
   const visibleProducts = filter === "All products" ? products : products.filter(product => product.category.includes(filter));
   const add = (index: number) => setCart(items => [...items, index]);
   const removeOne = (index: number) => setCart(items => { const copy = [...items]; const at = copy.indexOf(index); if (at !== -1) copy.splice(at, 1); return copy; });
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const paymentStatus = params.get("payment");
-
-    if (paymentStatus === "success") {
-      const totalAmount = Number(params.get("total") || 0);
-      const depositAmount = Number(params.get("paid") || 0);
-      setOrderSuccess({
-        orderRef: params.get("ref") || "",
-        totalAmount,
-        depositAmount,
-        balanceAmount: totalAmount - depositAmount,
-      });
-      setCart([]);
-      window.history.replaceState({}, "", window.location.pathname);
-      return;
-    }
-
-    if (paymentStatus) {
-      setOrderError("We could not confirm the payment. If you were charged, contact Gadget X with your Flutterwave receipt.");
-      window.history.replaceState({}, "", window.location.pathname);
-    }
-  }, []);
 
   return (
     <main>
@@ -140,24 +109,8 @@ export default function Home() {
 
       <footer className="footer"><div className="section-wrap footer-inner"><a className="brand" href="#">GADGET<span>X</span></a><span>© {new Date().getFullYear()} Gadget X. All rights reserved.</span><div><a href="#terms">Terms &amp; conditions</a><a href="#contact">Contact</a></div></div></footer>
 
-      {checkoutOpen && <div className="checkout-backdrop"><section className="checkout-modal">
-        <button className="checkout-close" onClick={() => setCheckoutOpen(false)}><X/></button>
-        <div className="eyebrow">GADGET X / SECURE CHECKOUT</div><h2>Confirm your order</h2>
-        <div className="checkout-warning"><strong>IMPORTANT — PLEASE READ BEFORE CHECKOUT</strong><p>By proceeding, you agree to complete your 30% initial payment immediately after submitting your order details. You will be redirected to Flutterwave to make payment. Please do not proceed if you are not ready to pay immediately.</p></div>
-        <div className="checkout-totals"><p>Full order total: <strong>{money(total)}</strong></p><p>Pay now (30%): <strong>{money(deposit(total))}</strong></p><p>Remaining 70%: <strong>{money(remaining(total))}</strong></p></div>
-        <div className="checkout-fields">
-          <label>Full name<input value={customer.name} onChange={e => setCustomer(v => ({...v,name:e.target.value}))}/></label>
-          <label>Email<input type="email" value={customer.email} onChange={e => setCustomer(v => ({...v,email:e.target.value}))}/></label>
-          <label>Phone<input type="tel" value={customer.phone} onChange={e => setCustomer(v => ({...v,phone:e.target.value}))}/></label>
-          <label>Delivery address / area<input value={customer.address} onChange={e => setCustomer(v => ({...v,address:e.target.value}))}/></label>
-        </div>
-        <label className="checkout-consent"><input type="checkbox" checked={acceptedTerms} onChange={e => setAcceptedTerms(e.target.checked)}/> I have read the notice and agree to pay the displayed 30% initial amount now.</label>
-        {orderError && <p role="alert">{orderError}</p>}
-        <button className="button button-dark" disabled={submittingOrder || !acceptedTerms || !customer.name || !customer.email || !customer.phone || !customer.address} onClick={async () => { setSubmittingOrder(true); setOrderError(""); try { const response = await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:cartItems.map(item=>({id:item.index,quantity:item.quantity})),customer,acceptedTerms})}); const result = await response.json(); if(!response.ok || !result.paymentLink) throw new Error(result.error || "Unable to start payment."); window.location.assign(result.paymentLink); } catch(error) { setOrderError(error instanceof Error ? error.message : "Checkout failed."); setSubmittingOrder(false); } }}>{submittingOrder ? "Connecting…" : "Pay " + money(deposit(total)) + " with Flutterwave"} <ArrowRight size={16}/></button>
-      </section></div>
-      {orderSuccess && <div className="checkout-backdrop"><section className="checkout-modal"><div className="eyebrow">PAYMENT CONFIRMED</div><h2>Thank you for choosing Gadget X.</h2><p>Your 30% initial payment has been verified by Flutterwave.</p><p>Order reference: <strong>{orderSuccess.orderRef}</strong></p><p>If you do not receive an update within 24 hours, please contact Gadget X.</p><button className="button button-dark" onClick={() => setOrderSuccess(null)}>Return to Gadget X</button></section></div>}
       {cartOpen && <div className="cart-backdrop" onClick={() => setCartOpen(false)}><aside className="cart-panel" onClick={event => event.stopPropagation()}><div className="cart-heading"><div><small>YOUR ORDER</small><h2>Shopping cart ({cart.length})</h2></div><button aria-label="Close cart" onClick={() => setCartOpen(false)}><X/></button></div>
-        {cart.length === 0 ? <div className="empty-cart"><ShoppingCart size={30}/><p>Your cart is empty.</p><a href="#shop" onClick={() => setCartOpen(false)}>Explore products <ArrowRight size={15}/></a></div> : <><div className="cart-items">{cartItems.map(({index,quantity}) => <div className="cart-item" key={index}><img src={products[index].image} alt=""/><div className="cart-item-info"><strong>{products[index].name}</strong><span>{money(products[index].price)}</span><div className="quantity"><button onClick={() => removeOne(index)} aria-label="Remove one"><Minus size={13}/></button><span>{quantity}</span><button onClick={() => add(index)} aria-label="Add one"><Plus size={13}/></button></div></div><button className="remove-item" onClick={() => setCart(items => items.filter(item => item !== index))}>Remove</button></div>)}</div><div className="cart-summary"><div><span>Full price</span><strong>{money(total)}</strong></div><div><span>30% initial amount</span><strong className="due-now">{money(deposit(total))}</strong></div><div><span>Remaining 70%</span><strong>{money(remaining(total))}</strong></div><p>Remaining balance may be spread over five months, subject to confirmation and the agreed payment schedule.</p><button className="button button-dark" onClick={() => setCheckoutOpen(true)}>Proceed to secure checkout <ArrowRight size={15}/></button><small>Your cart and quantities will be carried into checkout.</small></div></>}
+        {cart.length === 0 ? <div className="empty-cart"><ShoppingCart size={30}/><p>Your cart is empty.</p><a href="#shop" onClick={() => setCartOpen(false)}>Explore products <ArrowRight size={15}/></a></div> : <><div className="cart-items">{cartItems.map(({index,quantity}) => <div className="cart-item" key={index}><img src={products[index].image} alt=""/><div className="cart-item-info"><strong>{products[index].name}</strong><span>{money(products[index].price)}</span><div className="quantity"><button onClick={() => removeOne(index)} aria-label="Remove one"><Minus size={13}/></button><span>{quantity}</span><button onClick={() => add(index)} aria-label="Add one"><Plus size={13}/></button></div></div><button className="remove-item" onClick={() => setCart(items => items.filter(item => item !== index))}>Remove</button></div>)}</div><div className="cart-summary"><div><span>Full price</span><strong>{money(total)}</strong></div><div><span>30% initial amount</span><strong className="due-now">{money(deposit(total))}</strong></div><div><span>Remaining 70%</span><strong>{money(remaining(total))}</strong></div><p>Remaining balance may be spread over five months, subject to confirmation and the agreed payment schedule.</p><a className="button button-dark" href="https://docs.google.com/forms/d/e/1FAIpQLSdcMrriJnEC3NeVSkjLJEYWKGEEbk8PFjelRe-4rHe8ZZWzNg/viewform?usp=sharing&amp;ouid=113831786716845970517" target="_blank" rel="noreferrer">Continue to order form <ArrowRight size={15}/></a><small>Submit your order details through our secure Google Form. Gadget X will confirm availability and payment instructions.</small></div></>}
       </aside></div>}
     </main>
   );
