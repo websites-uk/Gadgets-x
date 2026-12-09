@@ -66,20 +66,12 @@ export async function POST(request: NextRequest) {
         redirect_url: `${origin}/api/verify-payment?state=${encodeURIComponent(state)}`,
         customer: {
           email: safeCustomer.email,
-          phonenumber: safeCustomer.phone,
+          phone_number: safeCustomer.phone,
           name: safeCustomer.name,
         },
         customizations: {
           title: "Gadget X Easy Buy",
           description: "30% initial payment for your Gadget X order",
-        },
-        meta: {
-          order_ref: txRef,
-          total_amount: totalAmount,
-          deposit_amount: depositAmount,
-          balance_amount: totalAmount - depositAmount,
-          items: normalized,
-          delivery_address: safeCustomer.address,
         },
       }),
       cache: "no-store",
