@@ -407,3 +407,33 @@
   .cart-panel{animation:none}
   .cart-heading button,.quantity button{transition:none}
 }
+
+
+/* Stronger payment success message */
+.payment-confirmation h2{
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(25px,3.1vw,34px);
+  font-weight:800;
+  line-height:1.2;
+  letter-spacing:-1.05px;
+  color:#172235;
+  max-width:760px;
+}
+.payment-confirmation-icon{
+  width:56px;
+  height:56px;
+  border-radius:16px;
+  background:linear-gradient(145deg,#e2f4e9,#ccebd8);
+  color:#176b3b;
+  box-shadow:inset 0 0 0 1px #b6dfc5,0 5px 14px rgba(28,112,63,.10);
+}
+.payment-confirmation-icon svg{
+  width:27px;
+  height:27px;
+  stroke-width:4;
+}
+@media(max-width:600px){
+  .payment-confirmation-icon{width:44px;height:44px}
+  .payment-confirmation-icon svg{width:24px;height:24px}
+  .payment-confirmation h2{font-size:25px;line-height:1.22;letter-spacing:-.7px}
+}
