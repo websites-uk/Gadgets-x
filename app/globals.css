@@ -22,3 +22,25 @@
 .button-light{background:#f1f2f4;color:#20242a;border:1px solid #e0e2e5}
 .review-actions button:disabled{opacity:.55}
 @media(max-width:420px){.checkout-review{padding:20px}.review-actions{grid-template-columns:1fr}.checkout-review h2{font-size:24px}}
+
+
+.checkout-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(10,12,16,.72);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.checkout-modal{position:relative;width:min(100%,620px);max-height:92vh;overflow-y:auto;background:#fff;color:#17191d;padding:32px;border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.25)}
+.checkout-modal h2{font-size:clamp(26px,4vw,36px);margin:10px 0 20px}
+.checkout-close{position:absolute;right:22px;top:22px;border:0;background:transparent;cursor:pointer}
+.checkout-warning{background:#fff8e8;border:1px solid #e8cf98;border-radius:10px;padding:16px;margin:18px 0}
+.checkout-warning strong{font-size:12px;letter-spacing:.04em}
+.checkout-warning p{font-size:14px;line-height:1.65;margin:8px 0 0}
+.checkout-totals{border-top:1px solid #e8e8e8;border-bottom:1px solid #e8e8e8;padding:12px 0;margin:18px 0}
+.checkout-totals p{display:flex;justify-content:space-between;gap:12px;margin:9px 0;font-size:14px}
+.checkout-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.checkout-fields label{display:grid;gap:7px;font-size:13px;font-weight:600}
+.checkout-fields input{width:100%;min-width:0;padding:12px;border:1px solid #d9dce1;border-radius:8px;font:inherit;font-weight:400}
+.checkout-consent{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.5;margin:18px 0}
+.checkout-consent input{margin-top:3px}
+.checkout-modal .button{width:100%;justify-content:center;cursor:pointer}
+.checkout-modal .button:disabled{opacity:.55;cursor:not-allowed}
+.checkout-modal [role=alert]{color:#a32020;font-size:13px}
+.payment-success p{line-height:1.65}
+.success-details{display:grid;grid-template-columns:1fr auto;gap:10px;padding:16px 0;border-top:1px solid #e8e8e8;border-bottom:1px solid #e8e8e8;margin:18px 0;font-size:14px}
+@media(max-width:600px){.checkout-modal{padding:24px 18px}.checkout-fields{grid-template-columns:1fr}.checkout-backdrop{padding:10px}}
