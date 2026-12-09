@@ -57,8 +57,8 @@
 .checkout-action::before{content:"";position:absolute;z-index:-1;top:-80%;left:-35%;width:25%;height:260%;background:linear-gradient(90deg,transparent,#ffffff75,transparent);transform:translateX(-220%) rotate(22deg);transition:transform .75s ease}
 .checkout-action:hover{transform:translateY(-2px);box-shadow:0 10px 24px #14243b20}
 .checkout-action:hover::before{transform:translateX(700%) rotate(22deg)}
-.checkout-form-action{background:#fff;color:#202631;border:1px solid #cbd2dc}
-.checkout-form-action:hover{background:#f0f4fa;border-color:#2858a5}
+.checkout-form-action{background:#f1f2f4;color:#20242a;border:1px solid #e0e2e5}
+.checkout-form-action:hover{background:#e7e9ed;border-color:#cbd2dc}
 .checkout-pay-action{background:linear-gradient(110deg,#17191c 0%,#263b5b 55%,#2858a5 100%);color:#fff;border:1px solid #263b5b;box-shadow:0 5px 16px #1b315022}
 .checkout-pay-action:hover{background:linear-gradient(110deg,#2858a5,#172b49);box-shadow:0 12px 28px #2858a544}
 .checkout-pay-action:disabled{opacity:.65;cursor:wait;transform:none;box-shadow:none}
