@@ -43,7 +43,29 @@ export default function Home() {
   const add = (index: number) => setCart(items => [...items, index]);
   const removeOne = (index: number) => setCart(items => { const copy = [...items]; const at = copy.indexOf(index); if (at !== -1) copy.splice(at, 1); return copy; });
 
-  useEffect(() => { const params = new URLSearchParams(window.location.search); if (params.get("payment") === "success") { const totalAmount = Number(params.get("total") || 0); const depositAmount = Number(params.get("paid") || 0); setOrderSuccess({ orderRef: params.get("ref") || "", totalAmount, depositAmount, balanceAmount: totalAmount - depositAmount }); setCart([]); window.history.replaceState({}, "", window.location.pathname); } else if (params.get("payment")) { setOrderError("We could not confirm the payment. If you were charged, contact Gadget X with your Flutterwave receipt."); window.history.replaceState({}, "", window.location.pathname); } }, []);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const paymentStatus = params.get("payment");
+
+    if (paymentStatus === "success") {
+      const totalAmount = Number(params.get("total") || 0);
+      const depositAmount = Number(params.get("paid") || 0);
+      setOrderSuccess({
+        orderRef: params.get("ref") || "",
+        totalAmount,
+        depositAmount,
+        balanceAmount: totalAmount - depositAmount,
+      });
+      setCart([]);
+      window.history.replaceState({}, "", window.location.pathname);
+      return;
+    }
+
+    if (paymentStatus) {
+      setOrderError("We could not confirm the payment. If you were charged, contact Gadget X with your Flutterwave receipt.");
+      window.history.replaceState({}, "", window.location.pathname);
+    }
+  }, []);
 
   return (
     <main>
