@@ -30,11 +30,39 @@ export default function Home() {
   const [cartOpen, setCartOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [filter, setFilter] = useState("All products");
+  const [paymentCustomer, setPaymentCustomer] = useState({ name: "", email: "", phone: "", address: "" });
+  const [paymentBusy, setPaymentBusy] = useState(false);
+  const [paymentError, setPaymentError] = useState("");
   const total = useMemo(() => cart.reduce((sum, index) => sum + products[index].price, 0), [cart]);
   const cartItems = useMemo(() => [...new Set(cart)].map(index => ({ index, quantity: cart.filter(item => item === index).length })), [cart]);
   const visibleProducts = filter === "All products" ? products : products.filter(product => product.category.includes(filter));
   const add = (index: number) => setCart(items => [...items, index]);
   const removeOne = (index: number) => setCart(items => { const copy = [...items]; const at = copy.indexOf(index); if (at !== -1) copy.splice(at, 1); return copy; });
+  const startPayment = async () => {
+    setPaymentError("");
+    if (!paymentCustomer.name.trim() || !paymentCustomer.email.trim() || !paymentCustomer.phone.trim() || !paymentCustomer.address.trim()) {
+      setPaymentError("Please complete all four payment details before continuing.");
+      return;
+    }
+    setPaymentBusy(true);
+    try {
+      const response = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: cartItems.map(({ index, quantity }) => ({ id: index, quantity })),
+          customer: paymentCustomer,
+          acceptedTerms: true
+        })
+      });
+      const data = await response.json();
+      if (!response.ok || !data.paymentLink) throw new Error(data.error || "Unable to start payment. Please try again.");
+      window.location.assign(data.paymentLink);
+    } catch (error) {
+      setPaymentError(error instanceof Error ? error.message : "Unable to start payment. Please try again.");
+      setPaymentBusy(false);
+    }
+  };
 
   return (
     <main>
@@ -110,7 +138,7 @@ export default function Home() {
       <footer className="footer"><div className="section-wrap footer-inner"><a className="brand" href="#">GADGET<span>X</span></a><span>© {new Date().getFullYear()} Gadget X. All rights reserved.</span><div><a href="#terms">Terms &amp; conditions</a><a href="#contact">Contact</a></div></div></footer>
 
       {cartOpen && <div className="cart-backdrop" onClick={() => setCartOpen(false)}><aside className="cart-panel" onClick={event => event.stopPropagation()}><div className="cart-heading"><div><small>YOUR ORDER</small><h2>Shopping cart ({cart.length})</h2></div><button aria-label="Close cart" onClick={() => setCartOpen(false)}><X/></button></div>
-        {cart.length === 0 ? <div className="empty-cart"><ShoppingCart size={30}/><p>Your cart is empty.</p><a href="#shop" onClick={() => setCartOpen(false)}>Explore products <ArrowRight size={15}/></a></div> : <><div className="cart-items">{cartItems.map(({index,quantity}) => <div className="cart-item" key={index}><img src={products[index].image} alt=""/><div className="cart-item-info"><strong>{products[index].name}</strong><span>{money(products[index].price)}</span><div className="quantity"><button onClick={() => removeOne(index)} aria-label="Remove one"><Minus size={13}/></button><span>{quantity}</span><button onClick={() => add(index)} aria-label="Add one"><Plus size={13}/></button></div></div><button className="remove-item" onClick={() => setCart(items => items.filter(item => item !== index))}>Remove</button></div>)}</div><div className="cart-summary"><div><span>Full price</span><strong>{money(total)}</strong></div><div><span>30% initial amount</span><strong className="due-now">{money(deposit(total))}</strong></div><div><span>Remaining 70%</span><strong>{money(remaining(total))}</strong></div><p>Remaining balance may be spread over five months, subject to confirmation and the agreed payment schedule.</p><a className="button button-dark" href="https://docs.google.com/forms/d/e/1FAIpQLSdcMrriJnEC3NeVSkjLJEYWKGEEbk8PFjelRe-4rHe8ZZWzNg/viewform?usp=sharing&amp;ouid=113831786716845970517" target="_blank" rel="noreferrer">Continue to order form <ArrowRight size={15}/></a><small>Submit your order details through our secure Google Form. Gadget X will confirm availability and payment instructions.</small></div></>}
+        {cart.length === 0 ? <div className="empty-cart"><ShoppingCart size={30}/><p>Your cart is empty.</p><a href="#shop" onClick={() => setCartOpen(false)}>Explore products <ArrowRight size={15}/></a></div> : <><div className="cart-items">{cartItems.map(({index,quantity}) => <div className="cart-item" key={index}><img src={products[index].image} alt=""/><div className="cart-item-info"><strong>{products[index].name}</strong><span>{money(products[index].price)}</span><div className="quantity"><button onClick={() => removeOne(index)} aria-label="Remove one"><Minus size={13}/></button><span>{quantity}</span><button onClick={() => add(index)} aria-label="Add one"><Plus size={13}/></button></div></div><button className="remove-item" onClick={() => setCart(items => items.filter(item => item !== index))}>Remove</button></div>)}</div><div className="cart-summary"><div><span>Full price</span><strong>{money(total)}</strong></div><div><span>30% initial amount</span><strong className="due-now">{money(deposit(total))}</strong></div><div><span>Remaining 70%</span><strong>{money(remaining(total))}</strong></div><p>Remaining balance may be spread over five months, subject to confirmation and the agreed payment schedule.</p><a className="button button-light" href="https://docs.google.com/forms/d/e/1FAIpQLSdcMrriJnEC3NeVSkjLJEYWKGEEbk8PFjelRe-4rHe8ZZWzNg/viewform?usp=sharing&amp;ouid=113831786716845970517" target="_blank" rel="noreferrer">1. Fill order details form <ArrowRight size={15}/></a><small className="checkout-note">Complete the Google Form first. Keep this cart open, then return here to pay your 30% deposit.</small><div className="payment-fields"><strong>2. Pay your 30% deposit</strong><input aria-label="Full name" placeholder="Full name" value={paymentCustomer.name} onChange={e => setPaymentCustomer(v => ({...v,name:e.target.value}))}/><input aria-label="Email address" type="email" placeholder="Email address" value={paymentCustomer.email} onChange={e => setPaymentCustomer(v => ({...v,email:e.target.value}))}/><input aria-label="Phone number" type="tel" placeholder="Phone number" value={paymentCustomer.phone} onChange={e => setPaymentCustomer(v => ({...v,phone:e.target.value}))}/><input aria-label="Delivery address" placeholder="Delivery address / area" value={paymentCustomer.address} onChange={e => setPaymentCustomer(v => ({...v,address:e.target.value}))}/><button className="button button-dark" disabled={paymentBusy} onClick={startPayment}>{paymentBusy ? "Connecting to Flutterwave…" : "Pay 30% deposit"} <ArrowRight size={15}/></button>{paymentError && <small role="alert">{paymentError}</small>}<small>Payment is processed securely by Flutterwave. Your cart total is used to calculate the deposit.</small></div></div></>}
       </aside></div>}
     </main>
   );
