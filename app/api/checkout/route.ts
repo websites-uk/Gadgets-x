@@ -45,18 +45,12 @@ export async function POST(request: NextRequest) {
     }
 
     const txRef = `GX-${randomUUID()}`;
-    const stateData = {
-      txRef,
-      totalAmount,
-      depositAmount,
-      items: normalized,
-      customer: {
-        name: String(customer.name).trim().slice(0, 100),
-        email: String(customer.email).trim().slice(0, 160),
-        phone: String(customer.phone).trim().slice(0, 30),
-        address: String(customer.address).trim().slice(0, 300),
-      },
-      createdAt: Date.now(),
+    const stateData = { txRef, totalAmount, depositAmount, createdAt: Date.now() };
+    const safeCustomer = {
+      name: String(customer.name).trim().slice(0, 100),
+      email: String(customer.email).trim().slice(0, 160),
+      phone: String(customer.phone).trim().slice(0, 30),
+      address: String(customer.address).trim().slice(0, 300),
     };
     const payload = Buffer.from(JSON.stringify(stateData)).toString("base64url");
     const state = `${payload}.${sign(payload, secret)}`;
@@ -71,9 +65,9 @@ export async function POST(request: NextRequest) {
         currency: "NGN",
         redirect_url: `${origin}/api/verify-payment?state=${encodeURIComponent(state)}`,
         customer: {
-          email: stateData.customer.email,
-          phonenumber: stateData.customer.phone,
-          name: stateData.customer.name,
+          email: safeCustomer.email,
+          phonenumber: safeCustomer.phone,
+          name: safeCustomer.name,
         },
         customizations: {
           title: "Gadget X Easy Buy",
@@ -85,7 +79,7 @@ export async function POST(request: NextRequest) {
           deposit_amount: depositAmount,
           balance_amount: totalAmount - depositAmount,
           items: normalized,
-          delivery_address: stateData.customer.address,
+          delivery_address: safeCustomer.address,
         },
       }),
       cache: "no-store",
