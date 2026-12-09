@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowRight, Check, ChevronDown, Mail, Menu, MessageCircle, Minus, Plus, ShoppingCart, Smartphone, Tablet, Watch, X } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Mail, Menu, Minus, Plus, ShoppingCart, Smartphone, Tablet, Watch, X } from "lucide-react";
 
 type Product = { name: string; price: number; category: string; note: string; image: string; imageAlt: string };
 const products: Product[] = [
@@ -110,7 +110,7 @@ export default function Home() {
         <article><b>06 / Customer information</b><p>Delivery and contact details are collected to process orders, arrange delivery and provide customer support. They must be handled securely and must not be displayed publicly or shared unnecessarily.</p></article>
       </div><p className="terms-footnote">By proceeding with an order, customers should be given the complete terms and a clear payment schedule to review and accept before making payment.</p></section>
 
-      <section className="contact-section" id="contact"><div className="section-wrap contact-inner"><div><div className="eyebrow">NEED A HAND?</div><h2>Let's get you connected.</h2><p>Questions about a product, an order or the Easy Buy plan? Contact Gadget X.</p></div><div className="contact-links"><a href="mailto:gadgetxeasybuy@gmail.com"><Mail size={18}/><span><small>EMAIL</small><strong>gadgetxeasybuy@gmail.com</strong></span><ArrowRight size={16}/></a><a href="https://wa.me/2347043204941" target="_blank" rel="noreferrer"><MessageCircle size={18}/><span><small>WHATSAPP</small><strong>+234 704 320 4941</strong></span><ArrowRight size={16}/></a></div></div></section>
+      <section className="contact-section" id="contact"><div className="section-wrap contact-inner"><div><div className="eyebrow">NEED A HAND?</div><h2>Let's get you connected.</h2><p>Questions about a product, an order or the Easy Buy plan? Contact Gadget X.</p></div><div className="contact-links"><a href="mailto:gadgetxeasybuy@gmail.com"><Mail size={18}/><span><small>EMAIL</small><strong>gadgetxeasybuy@gmail.com</strong></span><ArrowRight size={16}/></a><a href="https://wa.me/2347043204941" target="_blank" rel="noreferrer"><svg className="whatsapp-logo" viewBox="0 0 32 32" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.02 3.2A12.7 12.7 0 0 0 5.08 22.35L3.3 28.8l6.6-1.73A12.7 12.7 0 1 0 16.02 3.2Zm0 23.1c-1.95 0-3.86-.52-5.53-1.5l-.4-.24-3.91 1.03 1.05-3.81-.26-.42a10.5 10.5 0 1 1 9.05 4.94Zm5.77-7.86c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.52-.16-.74.16-.22.32-.84 1.05-1.03 1.27-.19.21-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.58-.95-.84-1.59-1.88-1.78-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.76-1-2.41-.26-.63-.53-.54-.73-.55l-.62-.01c-.22 0-.57.08-.87.4-.3.32-1.14 1.11-1.14 2.7s1.17 3.13 1.33 3.35c.16.21 2.3 3.51 5.58 4.92.78.34 1.39.54 1.87.69.79.25 1.5.21 2.06.13.63-.09 1.9-.78 2.17-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37Z"/></svg><span><small>WHATSAPP</small><strong>+234 704 320 4941</strong></span><ArrowRight size={16}/></a></div></div></section>
 
       <footer className="footer"><div className="section-wrap footer-inner"><a className="brand" href="#">GADGET<span>X</span></a><span>© {new Date().getFullYear()} Gadget X. All rights reserved.</span><div><a href="#terms">Terms &amp; conditions</a><a href="#contact">Contact</a></div></div></footer>
 
