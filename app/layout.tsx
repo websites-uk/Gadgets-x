@@ -22,6 +22,9 @@ export const metadata: Metadata = {
     "30% upfront gadget payment",
     "flexible gadget payment plan Nigeria",
   ],
+  verification: {
+    google: "ISaBx3Mq1z2Cf0UCivlfGlDj2JuigNnFsCoOum35bsU",
+  },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
