@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 
+const siteUrl = "https://gadget-x-store.vercel.app";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://gadget-x-store-website-page1.vercel.app";
   return [
-    { url: base, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
+    { url: siteUrl, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
   ];
 }
