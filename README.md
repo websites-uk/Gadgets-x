@@ -1,4 +1,4 @@
-# Gadget X
+# Gadget X Easy Buy
 
 Premium buy-now-pay-later electronics storefront.
 
