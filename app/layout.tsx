@@ -22,9 +22,6 @@ export const metadata: Metadata = {
     "30% upfront gadget payment",
     "flexible gadget payment plan Nigeria",
   ],
-  verification: {
-    google: "ISaBx3Mq1z2Cf0UCivlfGlDj2JuigNnFsCoOum35bsU",
-  },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -77,6 +74,9 @@ const storeSchema = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-NG">
+      <head>
+        <meta name="google-site-verification" content="ISaBx3Mq1z2Cf0UCivlfGlDj2JuigNnFsCoOum35bsU" />
+      </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(storeSchema) }} />
         {children}
