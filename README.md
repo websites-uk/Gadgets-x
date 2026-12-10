@@ -1,4 +1,4 @@
-# Gadget X Easy Buy
+# Gadget X Easy Buy | Nigeria
 
 Premium buy-now-pay-later electronics storefront.
 
